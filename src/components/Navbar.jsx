@@ -1,5 +1,4 @@
 import React from 'react';
-// Jalur naik 1 tingkat ke folder src, lalu masuk ke folder context
 import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
@@ -17,11 +16,13 @@ export default function Navbar() {
   return (
     <nav
       style={{
-        backgroundColor: colors.card,
-        borderBottom: `1px solid ${colors.border}`,
-        transition: 'all 0.3s ease'
+        // Menggunakan background ultra-transparan agar warna & elemen Hero menyatu total ke atas
+        backgroundColor: isDark ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.08)',
+        // Di-set ke 0.5s agar barengan dengan efek transisi warna milik Hero
+        transition: 'all 0.5s ease'
       }}
-      className="fixed top-0 left-0 w-full z-50 backdrop-blur-md"
+      // Menggunakan backdrop-blur-xl untuk efek bauran kaca yang tebal dan halus
+      className="fixed top-0 left-0 w-full z-50 backdrop-blur-xl"
     >
       <div className="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
         {/* Logo */}
@@ -37,8 +38,10 @@ export default function Navbar() {
               <a
                 key={idx}
                 href={link.href}
-                style={{ color: colors.textTertiary }}
-                className="text-sm font-medium hover:text-cyan-400 transition-colors"
+                style={{ color: colors.textSecondary }}
+                className="text-sm font-medium transition-colors duration-300 opacity-80 hover:opacity-100"
+                onMouseEnter={(e) => e.currentTarget.style.color = colors.accent}
+                onMouseLeave={(e) => e.currentTarget.style.color = colors.textSecondary}
               >
                 {link.name}
               </a>
@@ -49,11 +52,11 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             style={{
-              backgroundColor: isDark ? '#1e293b' : '#B4EBE6',
+              backgroundColor: isDark ? 'rgba(30, 41, 59, 0.6)' : 'rgba(180, 235, 230, 0.6)',
               color: colors.text,
-              border: `1px solid ${colors.border}`,
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
             }}
-            className="px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm hover:scale-105 transition-all duration-300"
+            className="px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm border hover:scale-105 transition-all duration-300 backdrop-blur-sm"
           >
             {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
           </button>

@@ -18,25 +18,33 @@ export default function App() {
       style={{
         backgroundColor: colors.bg,
         color: colors.text,
-        transition: 'background-color 0.3s ease, color 0.3s ease'
+        // Diubah ke 0.5s biar transisi warna sinkron dan smooth dari atas sampai bawah
+        transition: 'background-color 0.5s ease, color 0.5s ease'
       }}
-      className="font-sans min-h-screen selection:bg-cyan-500/30"
+      // KUNCI RESPONSIVE: w-full & overflow-x-hidden mastiin gak akan ada komponen dalam yang ngerusak lebar layar HP
+      className="font-sans min-h-screen w-full overflow-x-hidden selection:bg-cyan-500/30 antialiased"
     >
       <Navbar />
 
-      {/* Jarak padding top agar konten tidak tertutup Navbar yang fixed */}
-      <div className="pt-20">
+      {/* Menggunakan tag semantic <main> dan dipastikan full-width */}
+      <main className="pt-20 w-full">
         <Hero />
         <About />
         <Education />
         <Tools />
         <Projects />
         <Certificates />
-
         <Contact />
-      </div>
+      </main>
 
-      <footer style={{ borderTop: `1px solid ${colors.border}`, backgroundColor: colors.card }} className="text-center py-8 text-sm opacity-60">
+      <footer
+        style={{
+          borderTop: `1px solid ${colors.border}`,
+          backgroundColor: colors.card,
+          transition: 'all 0.5s ease'
+        }}
+        className="text-center py-8 text-sm opacity-60 w-full"
+      >
         <p>&copy; {new Date().getFullYear()} Satria Arief Wibowo. Belajar, Berkarya, dan Membangun Solusi.</p>
       </footer>
     </div>
