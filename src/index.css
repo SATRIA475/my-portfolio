@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Animasi untuk menggeser tools dari kanan ke kiri secara halus */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Class penangkap animasi */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* Opsional: Berhenti bergerak saat kursor mouse nempel di atasnya */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
