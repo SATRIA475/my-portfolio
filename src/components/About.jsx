@@ -1,55 +1,80 @@
-import React from 'react';
-// 1. Import useTheme dari context lu
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext'
 
 export default function About() {
-  // 2. Ambil data colors dari context
-  const { colors } = useTheme();
+  const { isDark, colors } = useTheme()
 
   return (
     <section
       id="about"
-      style={{
-        // Gunakan dinamis color dari context, jangan pakai bg-... atau text-... di className
-        backgroundColor: colors.bg,
-        color: colors.text,
-        transition: 'all 0.5s ease'
-      }}
-      // Jurus fleksibel: grid-cols-1 di HP, md:grid-cols-2 di laptop
-      className="w-full py-16 md:py-24"
+      style={{ backgroundColor: colors.bg }}
+      className="py-24 pt-32 px-6 transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <div className="max-w-6xl mx-auto">
+        <h2
+          style={{ color: colors.text }}
+          className="text-3xl font-bold mb-12 flex items-center gap-4 transition-colors"
+        >
+          <span style={{ backgroundColor: colors.accent }} className="w-8 h-[2px] transition-colors"></span> About me
+        </h2>
 
-        {/* Sisi Kiri: Foto/Ilustrasi (Otomatis di atas kalau di HP) */}
-        <div className="flex justify-center">
+        <div className="flex flex-col md:flex-row gap-12 items-center">
+          {/* Kolom Kiri: Foto Profil */}
+          <div className="w-full md:w-1/3">
+            <div className="relative group">
+              {/* Efek kotak di belakang foto */}
+              <div
+                style={{
+                  backgroundColor: colors.accent,
+                  opacity: 0.2
+                }}
+                className="absolute inset-0 rounded-2xl translate-x-4 translate-y-4 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform duration-300"
+              ></div>
+
+              {/* Tempat Foto */}
+              <div
+                style={{
+                  borderColor: colors.border,
+                  backgroundColor: isDark ? colors.card : colors.cardHover
+                }}
+                className="relative aspect-square rounded-2xl overflow-hidden border z-10 transition-colors"
+              >
+                <img
+                  src="/fotome/foto_me.jpg"
+                  alt="Satria Arief Wibowo"
+                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Kolom Kanan: Teks */}
           <div
-            style={{ borderColor: colors.accent }}
-            className="w-64 h-64 md:w-80 md:h-80 rounded-2xl border-4 shadow-xl overflow-hidden"
+            style={{ color: colors.textSecondary }}
+            className="w-full md:w-2/3 space-y-6 transition-colors"
           >
-            <div className="w-full h-full bg-slate-500/10 flex items-center justify-center">
-              {/* Gambar Lu */}
-              <span className="text-sm opacity-50">Foto Satria</span>
+            <p
+              style={{ color: colors.text }}
+              className="text-lg leading-relaxed transition-colors"
+            >
+              Saya adalah seorang pelajar Rekayasa Perangkat Lunak (RPL) yang memiliki minat besar di bidang pengembangan perangkat lunak, khususnya aplikasi web dan mobile. Saya aktif mempelajari berbagai teknologi modern seperti <strong style={{ color: colors.accent }} className="font-medium">React, React Native, Node.js, Express.js, dan MySQL</strong>.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+              {[
+                "Pelajar Rekayasa Perangkat Lunak (RPL)",
+                "Tertarik pada dunia teknologi & pemrograman",
+                "Berpengalaman mengembangkan proyek Fullstack",
+                "Selalu semangat belajar teknologi baru",
+                "Bercita-cita menjadi Software Engineer profesional"
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <span style={{ color: colors.accent }} className="mt-1">▹</span>
+                  <span className="text-sm">{item}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-
-        {/* Sisi Kanan: Teks Tentang Saya */}
-        <div className="space-y-4 text-center md:text-left">
-          <h2
-            style={{ color: colors.text }}
-            className="text-3xl md:text-4xl font-bold tracking-tight"
-          >
-            Tentang Saya
-          </h2>
-          <p
-            style={{ color: colors.textSecondary }}
-            className="text-base md:text-lg leading-relaxed opacity-90"
-          >
-            Silakan masukkan deskripsi diri lu di sini. Teks ini otomatis fleksibel
-            dan warnanya bakal ikut berubah smooth pas sakelar tema diklik!
-          </p>
-        </div>
-
       </div>
     </section>
   );
