@@ -48,7 +48,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Tombol Sakelar Dark/Light Mode */}
+          {/* Tombol Sakelar Dark/Light Mode (Hanya Ikon) */}
           <button
             onClick={toggleTheme}
             style={{
@@ -56,9 +56,10 @@ export default function Navbar() {
               color: colors.text,
               borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
             }}
-            className="px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm border hover:scale-105 transition-all duration-300 backdrop-blur-sm"
+            className="w-10 h-10 rounded-full text-lg flex items-center justify-center cursor-pointer shadow-sm border hover:scale-105 transition-all duration-300 backdrop-blur-sm"
+            aria-label="Toggle Theme"
           >
-            {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
+            {isDark ? '☀️' : '🌙'}
           </button>
         </div>
       </div>

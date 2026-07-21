@@ -193,15 +193,15 @@ export default function Hero() {
       {/* FOREGROUND CONTENT LAYER */}
       <div className="text-center max-w-3xl relative z-20">
 
-        {/* Citebound Style Minimalist Badge */}
+        {/* Minimalist Grayscale Badge */}
         <div className="inline-flex items-center gap-2 mb-5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#EA4335] animate-pulse" />
+          <span style={{ backgroundColor: colors.text }} className="w-1.5 h-1.5 rounded-full opacity-60 animate-pulse" />
           <span style={{ color: colors.textTertiary }} className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase font-mono opacity-80 transition-colors">
             UI/UX DESIGN & DEVELOPMENT PORTFOLIO
           </span>
         </div>
 
-        <p style={{ color: colors.accent }} className="font-semibold tracking-wide mb-3 text-lg transition-colors">
+        <p style={{ color: colors.textSecondary }} className="font-semibold tracking-wide mb-3 text-lg transition-colors">
           Halo, perkenalkan saya
         </p>
 
@@ -210,14 +210,7 @@ export default function Hero() {
           className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight transition-colors leading-tight"
         >
           Satria Arief <br className="md:hidden" />
-          <span style={{
-            backgroundImage: `linear-gradient(to right, #80CBC4, #B4EBE6, #FFB433)`,
-            backgroundClip: 'text',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}>
-            Wibowo
-          </span>
+          <span>Wibowo</span>
         </h1>
 
         <h2
@@ -238,16 +231,20 @@ export default function Hero() {
           <a
             href="#projects"
             style={{
-              backgroundColor: colors.accent2,
-              color: isDark ? '#102A16' : '#ffffff',
-              boxShadow: `0 10px 20px ${isDark ? 'rgba(255, 180, 51, 0.25)' : 'rgba(255, 180, 51, 0.15)'}`,
+              backgroundColor: isDark ? '#ffffff' : '#000000',
+              color: isDark ? '#000000' : '#ffffff',
+              boxShadow: isDark ? '0 10px 25px -5px rgba(255, 255, 255, 0.1)' : '0 10px 25px -5px rgba(0, 0, 0, 0.15)',
             }}
             className="px-8 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 active:scale-95"
             onMouseEnter={(e) => {
-              e.currentTarget.style.boxShadow = `0 15px 30px ${isDark ? 'rgba(255, 180, 51, 0.45)' : 'rgba(255, 180, 51, 0.25)'}`
+              e.currentTarget.style.boxShadow = isDark
+                ? '0 15px 30px rgba(255, 255, 255, 0.2)'
+                : '0 15px 30px rgba(0, 0, 0, 0.25)'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.boxShadow = `0 10px 20px ${isDark ? 'rgba(255, 180, 51, 0.25)' : 'rgba(255, 180, 51, 0.15)'}`
+              e.currentTarget.style.boxShadow = isDark
+                ? '0 10px 25px -5px rgba(255, 255, 255, 0.1)'
+                : '0 10px 25px -5px rgba(0, 0, 0, 0.15)'
             }}
           >
             Project me
