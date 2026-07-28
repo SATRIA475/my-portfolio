@@ -47,6 +47,26 @@ export default function Projects() {
       image: "/project/Web_porto.png",
       demoUrl: "https://my-portfolio-sigma-three-fd1ba6rx4i.vercel.app/",
       figmaUrl: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2Fexample3%2FEcom-UI-Design"
+    },
+    {
+      title: "Proyek Selanjutnya",
+      description: "Proyek ini sedang dalam tahap perencanaan dan pengembangan aktif. Akan segera hadir dengan fitur-fitur menarik.",
+      tags: [],
+      features: [],
+      image: null,
+      demoUrl: "",
+      figmaUrl: "",
+      pending: true
+    },
+    {
+      title: "Proyek Selanjutnya",
+      description: "Proyek ini sedang dalam tahap perencanaan dan pengembangan aktif. Akan segera hadir dengan fitur-fitur menarik.",
+      tags: [],
+      features: [],
+      image: null,
+      demoUrl: "",
+      figmaUrl: "",
+      pending: true
     }
   ]
 
@@ -72,13 +92,85 @@ export default function Projects() {
             </p>
           </div>
           <span style={{ color: colors.textTertiary, borderColor: colors.border }} className="text-xs px-3 py-1.5 rounded-full border border-dashed self-start md:self-auto whitespace-nowrap">
-            {projectList.length} Proyek Ditampilkan
+            {projectList.filter(p => !p.pending).length} Proyek Ditampilkan
           </span>
         </div>
 
         {/* Grid Project */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectList.map((project, idx) => (
+          {projectList.map((project, idx) => {
+
+            // Kartu Pending
+            if (project.pending) {
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+                    borderColor: colors.border
+                  }}
+                  className="border-2 border-dashed rounded-2xl overflow-hidden flex flex-col h-full relative"
+                >
+                  {/* Shimmer overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/[0.03] to-transparent pointer-events-none" />
+
+                  {/* Thumbnail Placeholder */}
+                  <div
+                    style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }}
+                    className="w-full h-52 flex flex-col items-center justify-center gap-3 relative overflow-hidden"
+                  >
+                    {/* Animated pulse rings */}
+                    <div className="relative flex items-center justify-center">
+                      <span className="absolute w-16 h-16 rounded-full border-2 border-dashed animate-spin" style={{ borderColor: `${colors.accent}40`, animationDuration: '6s' }} />
+                      <span className="absolute w-10 h-10 rounded-full border border-dashed animate-spin" style={{ borderColor: `${colors.accent}30`, animationDuration: '4s', animationDirection: 'reverse' }} />
+                      <div
+                        style={{ backgroundColor: isDark ? 'rgba(128,203,196,0.1)' : 'rgba(128,203,196,0.15)', color: colors.accent }}
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center relative z-10"
+                      >
+                        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Badge */}
+                    <span
+                      style={{ backgroundColor: isDark ? 'rgba(251,191,36,0.1)' : 'rgba(251,191,36,0.15)', color: '#F59E0B', borderColor: 'rgba(251,191,36,0.3)' }}
+                      className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border flex items-center gap-1.5"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      Dalam Proses
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex items-center gap-2 mb-2">
+                      <h3 style={{ color: colors.textTertiary || colors.textSecondary }} className="text-base font-bold">
+                        Proyek Selanjutnya
+                      </h3>
+                    </div>
+                    <p style={{ color: colors.textSecondary }} className="text-sm leading-relaxed opacity-60 flex-grow">
+                      Sedang dalam tahap perencanaan dan pengembangan. Nantikan segera!
+                    </p>
+
+                    {/* Skeleton tag placeholders */}
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-4 border-t" style={{ borderColor: `${colors.border}30` }}>
+                      {[60, 72, 48].map((w, i) => (
+                        <div
+                          key={i}
+                          style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }}
+                          className={`h-5 rounded-md animate-pulse`}
+                          style={{ width: `${w}px`, backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )
+            }
+
+            // Kartu Normal
+            return (
             <div
               key={idx}
               onClick={() => setSelectedProject(project)}
@@ -136,7 +228,8 @@ export default function Projects() {
                 </div>
               </div>
             </div>
-          ))}
+            ) // end kartu normal
+          })}
         </div>
       </div>
 

@@ -1,17 +1,15 @@
 import React from 'react'
 import { useTheme } from '../context/ThemeContext'
 
-// Data Poin Singkat
-const HIGHLIGHTS = [
-  "Siswa Rekayasa Perangkat Lunak (RPL)",
-  "Pengembangan Web & Mobile Fullstack",
-  "Fokus pada Clean Code & User Experience",
-  "Eksplorasi Teknologi Modern & IoT Prototyping",
-  "Siap untuk Kolaborasi & Proyek Baru"
-]
-
 export default function About() {
   const { isDark, colors } = useTheme()
+
+  const highlights = [
+    "Siswa Rekayasa Perangkat Lunak (RPL)",
+    "Pengembangan Web & Mobile Fullstack",
+    "Clean Code & User Experience Focus",
+    "Eksplorasi Teknologi Modern & AI"
+  ]
 
   return (
     <section
@@ -19,8 +17,19 @@ export default function About() {
       style={{ backgroundColor: colors.bg }}
       className="py-24 pt-32 px-6 transition-colors duration-300 relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Judul Seksi */}
+      {/* Background decorative circles */}
+      <div
+        style={{ borderColor: `${colors.border}40` }}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border rounded-full opacity-30"
+      />
+      <div
+        style={{ borderColor: `${colors.border}30` }}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border rounded-full opacity-20"
+      />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        
+        {/* Header */}
         <h2
           style={{ color: colors.text }}
           className="text-3xl font-bold mb-16 flex items-center gap-4 transition-colors"
@@ -32,11 +41,13 @@ export default function About() {
           About Me
         </h2>
 
+        {/* Content Grid */}
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
-          {/* Kolom Kiri: Foto Profil + Efek Decorator */}
+          
+          {/* LEFT: Foto */}
           <div className="w-full sm:w-2/3 md:w-1/2 lg:w-5/12 max-w-sm">
             <div className="relative group mx-auto">
-              {/* Efek Bingkai Belakang */}
+              {/* Shadow effect */}
               <div
                 style={{
                   borderColor: colors.accent,
@@ -44,8 +55,8 @@ export default function About() {
                 }}
                 className="absolute inset-0 rounded-2xl border-2 translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-300 ease-out"
               />
-
-              {/* Kontainer Foto */}
+              
+              {/* Foto container */}
               <div
                 style={{
                   borderColor: colors.border,
@@ -62,7 +73,7 @@ export default function About() {
             </div>
           </div>
 
-          {/* Kolom Kanan: Teks & Action Button */}
+          {/* RIGHT: Content */}
           <div className="w-full lg:w-7/12 space-y-6">
             <p
               style={{ color: colors.text }}
@@ -74,7 +85,7 @@ export default function About() {
                   backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
                   color: colors.accent
                 }}
-                className="px-2 py-0.5 rounded font-medium border border-transparent"
+                className="px-2 py-0.5 rounded font-medium"
               >
                 React, Next.js, Node.js, Express, dan MySQL
               </span>
@@ -85,9 +96,9 @@ export default function About() {
               Saya menyukai tantangan pembuatan sistem fullstack, integrasi API, hingga optimasi UI/UX agar aplikasi tidak hanya berjalan lancar, tetapi juga nyaman digunakan.
             </p>
 
-            {/* List Highlighting */}
+            {/* Highlights */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {HIGHLIGHTS.map((item, idx) => (
+              {highlights.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-3">
                   <span
                     style={{ color: colors.accent }}
@@ -105,7 +116,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Action Area: Tombol Download CV */}
+            {/* Download CV Button */}
             <div className="pt-6 flex flex-wrap items-center gap-4">
               <a
                 href="/cv-satria/CV SATRIA ARIEF.W..pdf"
@@ -116,7 +127,6 @@ export default function About() {
                 }}
                 className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl font-medium text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group"
               >
-                {/* SVG Icon Download */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="w-5 h-5 group-hover:translate-y-0.5 transition-transform"
