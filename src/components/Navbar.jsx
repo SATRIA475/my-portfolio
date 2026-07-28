@@ -27,7 +27,14 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
         {/* Logo */}
         <a href="#" style={{ color: colors.text }} className="text-2xl font-bold tracking-tight">
-          Satria<span style={{ color: colors.accent }}>.Dev</span>
+          Satria
+          {/* Bagian .Dev diatur agar bernilai hitam (#000) saat Light Mode & putih (#fff) saat Dark Mode */}
+          <span
+            style={{ color: isDark ? '#FFFFFF' : '#000000' }}
+            className="transition-colors duration-300"
+          >
+            .Dev
+          </span>
         </a>
 
         {/* Menu & Tombol Sakelar */}

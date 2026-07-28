@@ -44,92 +44,125 @@ export default function Contact() {
         <section
             id="contact"
             style={{ backgroundColor: colors.bg }}
-            className="py-24 px-6 transition-colors duration-300"
+            className="py-24 px-6 transition-colors duration-300 relative overflow-hidden"
         >
-            <div className="max-w-6xl mx-auto">
+            {/* Background Ambient Glow Accent */}
+            <div
+                style={{ backgroundColor: colors.accent }}
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full blur-[140px] opacity-10 pointer-events-none"
+            />
 
-                {/* CORE STRUCTURE: SPLIT GRID 12 KOLOM */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+            <div className="max-w-6xl mx-auto relative z-10">
 
-                    {/* SISI KIRI: INFORMASI UTAMA & AKSI EMAIL (lg:col-span-7) */}
-                    <div className="lg:col-span-7 flex flex-col gap-6">
-                        <div>
-                            <span style={{ color: colors.accent }} className="text-xs font-bold tracking-widest uppercase block mb-1">
-                                Hubungi Saya
-                            </span>
-                            <h2 style={{ color: colors.text }} className="text-3xl md:text-5xl font-extrabold tracking-tight transition-colors">
-                                Tertarik Untuk Bekerja Sama?
-                            </h2>
-                            <hr style={{ borderColor: colors.border }} className="mt-4 opacity-40" />
-                        </div>
+                {/* Header Section */}
+                <div className="text-center max-w-2xl mx-auto mb-16">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-4" style={{ borderColor: `${colors.border}`, backgroundColor: `${colors.card}80` }}>
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span style={{ color: colors.accent }} className="text-xs font-bold tracking-widest uppercase">
+                            Available For Work
+                        </span>
+                    </div>
+                    <h2 style={{ color: colors.text }} className="text-3xl md:text-5xl font-extrabold tracking-tight transition-colors mb-4">
+                        Mari Berkolaborasi!
+                    </h2>
+                    <p style={{ color: colors.textSecondary }} className="text-sm md:text-base leading-relaxed opacity-90">
+                        Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau peluang karir sebagai software developer. Hubungi saya langsung via email atau media sosial.
+                    </p>
+                </div>
 
-                        <p style={{ color: colors.textSecondary }} className="text-sm md:text-base leading-relaxed opacity-95">
-                            Saya selalu terbuka untuk mendiskusikan proyek baru, ide desain kreatif, atau peluang karir sebagai software developer. Silakan hubungi saya melalui platform di bawah ini.
-                        </p>
+                {/* Grid 2 Kolom Kiri & Kanan */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
-                        {/* Kotak Utama Aksi Email (Gaya Dashboard Box) */}
+                    {/* SISI KIRI: KARTU UTAMA EMAIL (lg:col-span-7) */}
+                    <div className="lg:col-span-7 flex">
                         <div
                             style={{ backgroundColor: colors.card, borderColor: colors.border }}
-                            className="border p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm mt-2 transition-colors"
+                            className="border p-8 rounded-3xl flex flex-col justify-between w-full shadow-lg relative overflow-hidden group transition-colors"
                         >
-                            <div className="flex items-center gap-4">
+                            {/* Decorative Top Accent Bar */}
+                            <div style={{ backgroundColor: colors.accent }} className="absolute top-0 left-0 right-0 h-1" />
+
+                            <div>
+                                <div className="flex items-center justify-between mb-8">
+                                    {/* LOGO GMAIL VEKTOR PRESISI */}
+                                    <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center flex-shrink-0 p-3">
+                                        <svg viewBox="0 0 24 24" className="w-full h-full">
+                                            <path fill="#4285F4" d="M20 18h-2V9.25L12 13.5 6 9.25V18H4c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2h1.5l6.5 4.75L18.5 5H20c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2z" />
+                                            <path fill="#34A853" d="M4 18h2V9.25L4 7.75V18z" />
+                                            <path fill="#EA4335" d="M20 7v2.25L12 13.5 4 9.25V7l8 5.75L20 7z" />
+                                            <path fill="#FBBC04" d="M18 18h2V7.75l-2 1.5V18z" />
+                                        </svg>
+                                    </div>
+                                    <span style={{ color: colors.textTertiary || colors.textSecondary }} className="text-xs font-mono uppercase tracking-wider">
+                                        Direct Email
+                                    </span>
+                                </div>
+
+                                <h3 style={{ color: colors.text }} className="text-2xl font-bold mb-2">
+                                    Kirim Pesan Langsung
+                                </h3>
+                                <p style={{ color: colors.textSecondary }} className="text-sm leading-relaxed mb-6">
+                                    Salin alamat email saya atau buka langsung di aplikasi Gmail kamu untuk mulai berdiskusi.
+                                </p>
+
+                                {/* Input Style Display Box */}
                                 <div
-                                    style={{ backgroundColor: 'rgba(234, 67, 53, 0.1)', color: '#EA4335' }}
-                                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                                    style={{ backgroundColor: isDark ? 'rgba(0,0,0,0.25)' : 'rgba(0,0,0,0.03)', borderColor: colors.border }}
+                                    className="border p-3.5 rounded-2xl flex items-center justify-between gap-3 mb-8"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L22 8m-9 11h-3a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v10a2 2 0 01-2 2z" />
-                                    </svg>
-                                </div>
-                                <div className="overflow-hidden">
-                                    <h4 style={{ color: colors.text }} className="text-sm font-bold">(Email)</h4>
-                                    <p style={{ color: colors.textSecondary }} className="text-xs truncate font-mono mt-0.5 max-w-[220px] sm:max-w-none">
+                                    <span style={{ color: colors.text }} className="text-xs sm:text-sm font-mono truncate px-2">
                                         {emailValue}
-                                    </p>
+                                    </span>
+
+                                    <button
+                                        onClick={handleCopyEmail}
+                                        style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#ffffff', borderColor: colors.border, color: colors.text }}
+                                        className="border px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:border-[#80CBC4] transition-all cursor-pointer flex-shrink-0 shadow-sm active:scale-95"
+                                    >
+                                        {copied ? (
+                                            <>
+                                                <span className="text-emerald-500 font-bold">✓</span>
+                                                Tersalin
+                                            </>
+                                        ) : (
+                                            <>
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 012-2h2a2 2 0 012-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                                </svg>
+                                                Salin Email
+                                            </>
+                                        )}
+                                    </button>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-2 self-end sm:self-center">
-                                {/* Tombol Salin */}
-                                <button
-                                    onClick={handleCopyEmail}
-                                    style={{ borderColor: colors.border, color: colors.text }}
-                                    className="border h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:border-[#80CBC4]/60 transition-all cursor-pointer"
-                                >
-                                    {copied ? (
-                                        <>
-                                            <span className="text-emerald-500 font-bold">✓</span>
-                                            Tersalin
-                                        </>
-                                    ) : (
-                                        <>
-                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                                            </svg>
-                                            Salin
-                                        </>
-                                    )}
-                                </button>
-
-                                {/* Tombol Buka Aplikasi Mail Direct */}
-                                <a
-                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailValue}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{ borderColor: colors.border, color: colors.text }}
-                                    className="border h-10 px-4 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:border-[#80CBC4]/60 transition-all"
-                                >
-                                    Kirim
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
-                                </a>
-                            </div>
+                            {/* Main CTA Button */}
+                            <a
+                                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailValue}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ backgroundColor: colors.accent, color: '#000000' }}
+                                className="w-full py-3.5 px-6 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all hover:opacity-90 hover:scale-[1.01] shadow-md active:scale-95"
+                            >
+                                Buka Aplikasi Gmail
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
 
                     {/* SISI KANAN: STACK KARTU SOSIAL MEDIA (lg:col-span-5) */}
                     <div className="lg:col-span-5 flex flex-col gap-4">
+                        <div className="p-2">
+                            <h4 style={{ color: colors.text }} className="text-sm font-bold tracking-wide uppercase mb-1">
+                                Media Sosial & Repositori
+                            </h4>
+                            <p style={{ color: colors.textSecondary }} className="text-xs">
+                                Temukan saya di platform berikut untuk koneksi lebih lanjut.
+                            </p>
+                        </div>
+
                         {socialLinks.map((link, idx) => (
                             <a
                                 key={idx}
@@ -137,35 +170,38 @@ export default function Contact() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{ backgroundColor: colors.card, borderColor: colors.border }}
-                                className="border p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-[#80CBC4]/50 transition-all duration-300 group hover:scale-[1.01]"
+                                className="border p-5 rounded-3xl flex items-center justify-between shadow-sm hover:border-[#80CBC4] transition-all duration-300 group hover:-translate-y-1"
                             >
                                 <div className="flex items-center gap-4">
                                     <div
                                         style={{
-                                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)',
+                                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)',
                                             color: link.color
                                         }}
-                                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105"
+                                        className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110 shadow-inner"
                                     >
                                         {link.icon}
                                     </div>
                                     <div>
-                                        <h4 style={{ color: colors.text }} className="text-sm font-bold group-hover:text-[#80CBC4] transition-colors">
+                                        <h4 style={{ color: colors.text }} className="text-base font-bold group-hover:text-[#80CBC4] transition-colors flex items-center gap-1.5">
                                             {link.name}
                                         </h4>
-                                        <p style={{ color: colors.textTertiary || colors.textSecondary }} className="text-xs mt-0.5">
+                                        <p style={{ color: colors.textSecondary }} className="text-xs mt-0.5">
                                             {link.desc}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div style={{ color: colors.textSecondary }} className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+                                <div
+                                    style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)', color: colors.text }}
+                                    className="w-9 h-9 rounded-xl flex items-center justify-center opacity-70 group-hover:opacity-100 group-hover:bg-[#80CBC4] group-hover:text-black transition-all"
+                                >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                     </svg>
                                 </div>
-                            </a
-                            >))}
+                            </a>
+                        ))}
                     </div>
 
                 </div>

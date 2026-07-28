@@ -12,6 +12,7 @@ export default function Certificates() {
       issuer: "Dicoding x Microsoft",
       date: "Juni 2026",
       images: [
+        "/certificates/apresiasi.jpg",
         "/certificates/membangun_aplikasi_gen_ai (1).png",
         "/certificates/membangun_aplikasi_gen_ai (2).png",
         "/certificates/membangun_aplikasi_gen_ai (3).png"
@@ -20,7 +21,7 @@ export default function Certificates() {
     {
       title: "Memulai Pemrograman dengan Python",
       issuer: "Dicoding",
-      date: "Desember 2025",
+      date: "Juli 2026",
       images: [
         "/certificates/belajar_python (1).png",
         "/certificates/belajar_python (2).png",
@@ -30,7 +31,7 @@ export default function Certificates() {
     {
       title: "Spec-Driven Development dengan Kiro",
       issuer: "Kiro",
-      date: "Oktober 2025",
+      date: "Juli 2026",
       images: [
         "/certificates/Pengembangan_kiro (1).png",
         "/certificates/Pengembangan_kiro (2).png",

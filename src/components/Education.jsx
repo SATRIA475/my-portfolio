@@ -1,4 +1,36 @@
+import React from 'react'
 import { useTheme } from '../context/ThemeContext'
+
+// Data Sekolah Sesuai Gambar
+const EDUCATION_DATA = [
+  {
+    id: 1,
+    schoolName: 'SDN SUKATANI 4 DEPOK',
+    degree: 'Primary School',
+    major: 'Primary School',
+    period: '2015 - 2021',
+    location: 'Depok, Indonesia',
+    logoUrl: '/logo sekolah/SDN 4.png' // Masukkan file logo di public/logos/
+  },
+  {
+    id: 2,
+    schoolName: 'SMP Negeri 11 Depok',
+    degree: 'Middle School',
+    major: 'Middle School',
+    period: '2021 - 2024',
+    location: 'Depok, Indonesia',
+    logoUrl: '/logo sekolah/smp 11.jpg'
+  },
+  {
+    id: 3,
+    schoolName: 'Smk Taruna Bhakti',
+    degree: 'High School',
+    major: 'Software Engineering',
+    period: '2024 - 2027',
+    location: 'Depok, Indonesia',
+    logoUrl: '/logo sekolah/tb.jpg'
+  }
+]
 
 export default function Education() {
   const { isDark, colors } = useTheme()
@@ -6,67 +38,102 @@ export default function Education() {
   return (
     <section
       id="education"
-      style={{
-        backgroundColor: isDark ? 'rgba(15, 23, 46, 0.5)' : 'rgba(128, 203, 196, 0.1)'
-      }}
-      className="py-24 px-6 transition-colors duration-300"
+      style={{ backgroundColor: colors.bg }}
+      className="py-12 px-6 transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto">
-        <h2
-          style={{ color: colors.text }}
-          className="text-3xl font-bold mb-12 flex items-center gap-4 transition-colors"
-        >
-          <span style={{ backgroundColor: colors.accent }} className="w-8 h-[2px] transition-colors"></span> Education
-        </h2>
-
-        <div className="relative pl-8 ml-4 md:ml-0" style={{ borderLeftColor: colors.accent, borderLeftWidth: '2px' }}>
-          {/* Titik di garis timeline */}
-          <span
-            style={{
-              backgroundColor: colors.accent,
-              borderColor: colors.bg,
-              borderWidth: '4px'
-            }}
-            className="absolute -left-[17px] top-0 w-4 h-4 rounded-full transition-colors"
-          ></span>
-
-          <div
-            style={{
-              backgroundColor: isDark ? 'rgba(30, 41, 59, 0.8)' : 'rgba(251, 248, 239, 0.9)',
-              borderColor: colors.border,
-              color: colors.text
-            }}
-            className="border p-8 rounded-2xl hover:border-[#80CBC4]/50 transition-all duration-300 inline-block w-full max-w-3xl"
+      <div className="max-w-4xl mx-auto">
+        {/* Header Seksi (Judul + Deskripsi Singkat) */}
+        <div className="mb-8">
+          <h2
+            style={{ color: colors.text }}
+            className="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-2"
           >
-            <h3 className="text-2xl font-bold mb-1">Sekolah Menengah Kejuruan (SMK)</h3>
-            <p style={{ color: colors.accent }} className="font-medium mb-6 transition-colors">
-              Jurusan: Rekayasa Perangkat Lunak (RPL)
-            </p>
-
-            <h4
-              style={{ color: colors.textSecondary }}
-              className="text-sm uppercase tracking-widest font-semibold mb-4 transition-colors"
+            {/* Icon Topi Toga (Education Icon) */}
+            <svg
+              className="w-7 h-7"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              Fokus Pembelajaran
-            </h4>
-            <div className="flex flex-wrap gap-3">
-              {['Pemrograman Web', 'Pemrograman Mobile', 'Basis Data', 'Analisis Sistem', 'UI/UX Design', 'Software Development'].map((item, index) => (
-                <span
-                  key={index}
-                  style={{
-                    backgroundColor: isDark ? 'rgba(30, 41, 59, 0.6)' : 'rgba(180, 235, 230, 0.2)',
-                    borderColor: colors.border,
-                    color: colors.textSecondary
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 14l9-5-9-5-9 5 9 5z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              />
+            </svg>
+            Education
+          </h2>
+          <p style={{ color: colors.textSecondary }} className="text-base">
+            My educational background.
+          </p>
+        </div>
+
+        {/* Daftar Kartu Pendidikan */}
+        <div className="space-y-4">
+          {EDUCATION_DATA.map((item) => (
+            <div
+              key={item.id}
+              style={{
+                backgroundColor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f5f5f5',
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e5e5e5'
+              }}
+              className="p-6 rounded-2xl border flex items-center gap-6 transition-all duration-300 hover:shadow-sm"
+            >
+              {/* Box Logo Sekolah */}
+              <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 flex items-center justify-center overflow-hidden rounded-lg">
+                <img
+                  src={item.logoUrl}
+                  alt={item.schoolName}
+                  className="w-full h-full object-contain"
+                  onError={(e) => {
+                    // Fallback jika logo belum ada
+                    e.currentTarget.src =
+                      'https://via.placeholder.com/80?text=School'
                   }}
-                  className="border px-4 py-2 rounded-lg text-sm transition-colors"
+                />
+              </div>
+
+              {/* Detail Sekolah */}
+              <div className="flex-1 min-w-0">
+                <h3
+                  style={{ color: colors.text }}
+                  className="text-lg md:text-xl font-medium mb-1 truncate"
                 >
-                  {item}
-                </span>
-              ))}
+                  {item.schoolName}
+                </h3>
+
+                {/* Subtitle: Jenjang & Jurusan */}
+                <p
+                  style={{ color: colors.textSecondary }}
+                  className="text-sm md:text-base mb-2 flex items-center gap-2"
+                >
+                  <span>{item.degree}</span>
+                  <span className="text-xs opacity-60">•</span>
+                  <span>{item.major}</span>
+                </p>
+
+                {/* Periode & Lokasi */}
+                <p
+                  style={{ color: colors.textSecondary }}
+                  className="text-xs md:text-sm opacity-80 flex items-center gap-2"
+                >
+                  <span>{item.period}</span>
+                  <span className="text-xs opacity-60">•</span>
+                  <span>{item.location}</span>
+                </p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
-  );
+  )
 }
